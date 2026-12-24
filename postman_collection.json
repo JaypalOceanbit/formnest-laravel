@@ -1,0 +1,935 @@
+{
+    "info": {
+        "_postman_id": "7f13a0c1-2d4e-4f18-8f81-5fbb7e6d5e12",
+        "name": "Formnest APIs (Auth + Master Modules)",
+        "description": "Collection for Formnest Laravel: User Auth, Master Field Types, Master Template Categories, and Master Templates CRUD.",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Auth",
+            "item": [
+                {
+                    "name": "1. Register User",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "if (pm.response.code === 200) {",
+                                    "    var jsonData = pm.response.json();",
+                                    "    if (jsonData.token) {",
+                                    "        pm.collectionVariables.set(\"token\", jsonData.token);",
+                                    "        console.log(\"Token automatically saved to variable: \" + jsonData.token);",
+                                    "    }",
+                                    "}"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"first_name\": \"John\",\n    \"last_name\": \"Doe\",\n    \"mobile_number\": \"9876543210\",\n    \"email_id\": \"john.doe@example.com\",\n    \"password\": \"password123\",\n    \"confirm_password\": \"password123\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/user/register",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "user",
+                                "register"
+                            ]
+                        },
+                        "description": "Registers a new user with first name, last name, mobile number, email id, password, and confirm password."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "2. Login with Email",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "if (pm.response.code === 200) {",
+                                    "    var jsonData = pm.response.json();",
+                                    "    if (jsonData.token) {",
+                                    "        pm.collectionVariables.set(\"token\", jsonData.token);",
+                                    "        console.log(\"Token automatically saved to variable: \" + jsonData.token);",
+                                    "    }",
+                                    "}"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"username\": \"john.doe@example.com\",\n    \"password\": \"password123\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/user/login",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "user",
+                                "login"
+                            ]
+                        },
+                        "description": "Logs in the user using Email ID and password."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "3. Login with Mobile Number",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "if (pm.response.code === 200) {",
+                                    "    var jsonData = pm.response.json();",
+                                    "    if (jsonData.token) {",
+                                    "        pm.collectionVariables.set(\"token\", jsonData.token);",
+                                    "        console.log(\"Token automatically saved to variable: \" + jsonData.token);",
+                                    "    }",
+                                    "}"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"username\": \"9876543210\",\n    \"password\": \"password123\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/user/login",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "user",
+                                "login"
+                            ]
+                        },
+                        "description": "Logs in the user using Mobile Number (phone) and password."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "4. Get User Profile (Protected)",
+                    "request": {
+                        "auth": {
+                            "type": "bearer",
+                            "bearer": [
+                                {
+                                    "key": "token",
+                                    "value": "{{token}}",
+                                    "type": "string"
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/user/profile",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "user",
+                                "profile"
+                            ]
+                        },
+                        "description": "Returns the authenticated user details using Bearer {{token}}."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "5. Logout (Protected)",
+                    "request": {
+                        "auth": {
+                            "type": "bearer",
+                            "bearer": [
+                                {
+                                    "key": "token",
+                                    "value": "{{token}}",
+                                    "type": "string"
+                                }
+                            ]
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/user/logout",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "user",
+                                "logout"
+                            ]
+                        },
+                        "description": "Revokes the active user access token."
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Master Field Types",
+            "item": [
+                {
+                    "name": "1. List Field Types",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/master-field-type/list?category=basic&status=1",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "master-field-type",
+                                "list"
+                            ],
+                            "query": [
+                                {
+                                    "key": "category",
+                                    "value": "basic",
+                                    "description": "Optional filter: basic, choice, date_time, media, evaluation, layout, advanced"
+                                },
+                                {
+                                    "key": "status",
+                                    "value": "1",
+                                    "description": "Optional filter: 1 for active, 0 for inactive"
+                                },
+                                {
+                                    "key": "search",
+                                    "value": "",
+                                    "description": "Optional search keyword",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "paginate",
+                                    "value": "false",
+                                    "description": "true to paginate results",
+                                    "disabled": true
+                                }
+                            ]
+                        },
+                        "description": "Fetch all master form component field types (Short answer, Long answer, Multiple choice, Checkboxes, Dropdown, Number, Date/Time, File upload, Rating, etc.)"
+                    }
+                },
+                {
+                    "name": "2. Field Type Detail",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/master-field-type/detail/1",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "master-field-type",
+                                "detail",
+                                "1"
+                            ]
+                        },
+                        "description": "Fetch a single field type by ID."
+                    }
+                },
+                {
+                    "name": "3. Add Field Type",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"name\": \"Matrix Grid\",\n    \"type_key\": \"matrix_grid\",\n    \"category\": \"evaluation\",\n    \"icon\": \"grid\",\n    \"description\": \"Multi-row rubric evaluation matrix for student assessment\",\n    \"default_config\": {\n        \"rows\": [\n            \"Presentation\",\n            \"Content\",\n            \"Originality\"\n        ],\n        \"columns\": [\n            \"Needs Work\",\n            \"Good\",\n            \"Outstanding\"\n        ]\n    },\n    \"sort_order\": 19,\n    \"status\": 1\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/master-field-type/add",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "master-field-type",
+                                "add"
+                            ]
+                        },
+                        "description": "Create a new master form field component."
+                    }
+                },
+                {
+                    "name": "4. Update Field Type",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"id\": 1,\n    \"name\": \"Short answer (Single-line)\",\n    \"description\": \"Single line text input for student names, IDs, etc.\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/master-field-type/update",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "master-field-type",
+                                "update"
+                            ]
+                        },
+                        "description": "Update an existing master form field type."
+                    }
+                },
+                {
+                    "name": "5. Change Field Type Status",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"status\": 1\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/master-field-type/change-status/1",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "master-field-type",
+                                "change-status",
+                                "1"
+                            ]
+                        },
+                        "description": "Toggle or set active/inactive status (1 or 0)."
+                    }
+                },
+                {
+                    "name": "6. Delete Field Type",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"id\": 19\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/master-field-type/delete",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "master-field-type",
+                                "delete"
+                            ]
+                        },
+                        "description": "Delete a master form field type."
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Master Template Categories",
+            "item": [
+                {
+                    "name": "1. List Categories",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/master-template-category/list",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "master-template-category",
+                                "list"
+                            ]
+                        },
+                        "description": "Fetch all master template categories with templates_count."
+                    }
+                },
+                {
+                    "name": "2. Category Detail",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/master-template-category/detail/1",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "master-template-category",
+                                "detail",
+                                "1"
+                            ]
+                        },
+                        "description": "Fetch a single category with its attached active templates."
+                    }
+                },
+                {
+                    "name": "3. Add Category",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"name\": \"Scholarship & Financial Aid\",\n    \"description\": \"Need-based and merit-based institutional scholarship applications.\",\n    \"icon\": \"award\",\n    \"sort_order\": 7,\n    \"status\": 1\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/master-template-category/add",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "master-template-category",
+                                "add"
+                            ]
+                        },
+                        "description": "Create a new template category."
+                    }
+                },
+                {
+                    "name": "4. Update Category",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"id\": 1,\n    \"description\": \"Course appraisal, faculty review, and lecture feedback forms.\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/master-template-category/update",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "master-template-category",
+                                "update"
+                            ]
+                        },
+                        "description": "Update an existing template category."
+                    }
+                },
+                {
+                    "name": "5. Change Category Status",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"status\": 1\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/master-template-category/change-status/1",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "master-template-category",
+                                "change-status",
+                                "1"
+                            ]
+                        },
+                        "description": "Toggle or set category status (1 or 0)."
+                    }
+                },
+                {
+                    "name": "6. Delete Category",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"id\": 7,\n    \"force\": false\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/master-template-category/delete",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "master-template-category",
+                                "delete"
+                            ]
+                        },
+                        "description": "Delete category (prevents deletion if templates are attached unless force=true)."
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Master Templates",
+            "item": [
+                {
+                    "name": "1. List Templates",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/master-template/list?category_id=1&status=1",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "master-template",
+                                "list"
+                            ],
+                            "query": [
+                                {
+                                    "key": "category_id",
+                                    "value": "1",
+                                    "description": "Optional filter by category ID"
+                                },
+                                {
+                                    "key": "is_featured",
+                                    "value": "true",
+                                    "description": "Optional filter for featured templates",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "status",
+                                    "value": "1",
+                                    "description": "Optional filter by status"
+                                },
+                                {
+                                    "key": "search",
+                                    "value": "",
+                                    "description": "Optional search keyword",
+                                    "disabled": true
+                                }
+                            ]
+                        },
+                        "description": "Fetch all master form templates with category details."
+                    }
+                },
+                {
+                    "name": "2. Template Detail",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/master-template/detail/1",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "master-template",
+                                "detail",
+                                "1"
+                            ]
+                        },
+                        "description": "Fetch template detail including the full drag-and-drop JSON configuration."
+                    }
+                },
+                {
+                    "name": "3. Add Template",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"name\": \"Hostel Accommodation Application\",\n    \"category_id\": 2,\n    \"description\": \"Application form for college semester hostel room allotment.\",\n    \"is_featured\": true,\n    \"sort_order\": 6,\n    \"status\": 1,\n    \"json\": {\n        \"title\": \"Hostel Accommodation Form\",\n        \"description\": \"Fill details for campus hostel room allotment.\",\n        \"fields\": [\n            {\n                \"id\": \"q1\",\n                \"type\": \"short_answer\",\n                \"label\": \"Student Registration Number\",\n                \"required\": true\n            },\n            {\n                \"id\": \"q2\",\n                \"type\": \"dropdown\",\n                \"label\": \"Room Preference\",\n                \"options\": [\n                    \"Single Occupancy (AC)\",\n                    \"Double Sharing (Non-AC)\",\n                    \"Triple Sharing (Non-AC)\"\n                ],\n                \"required\": true\n            },\n            {\n                \"id\": \"q3\",\n                \"type\": \"file_upload\",\n                \"label\": \"Fee Receipt / ID Card Proof\",\n                \"required\": true\n            }\n        ]\n    }\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/master-template/add",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "master-template",
+                                "add"
+                            ]
+                        },
+                        "description": "Create a new master template with drag-and-drop JSON definition."
+                    }
+                },
+                {
+                    "name": "4. Update Template",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"id\": 1,\n    \"name\": \"End-Semester Faculty & Course Feedback\",\n    \"is_featured\": true\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/master-template/update",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "master-template",
+                                "update"
+                            ]
+                        },
+                        "description": "Update master template name, json definition, category, or settings."
+                    }
+                },
+                {
+                    "name": "5. Duplicate Template",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"name\": \"Mid-Semester Course Feedback (Cloned)\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/master-template/duplicate/1",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "master-template",
+                                "duplicate",
+                                "1"
+                            ]
+                        },
+                        "description": "Clone an existing template to quickly create variations."
+                    }
+                },
+                {
+                    "name": "6. Change Template Status",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"status\": 1\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/master-template/change-status/1",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "master-template",
+                                "change-status",
+                                "1"
+                            ]
+                        },
+                        "description": "Toggle or set template status (1 or 0)."
+                    }
+                },
+                {
+                    "name": "7. Delete Template",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"id\": 6\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/master-template/delete",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "master-template",
+                                "delete"
+                            ]
+                        },
+                        "description": "Delete a master form template."
+                    }
+                }
+            ]
+        }
+    ],
+    "variable": [
+        {
+            "key": "base_url",
+            "value": "http://127.0.0.1:8000/api",
+            "type": "string",
+            "description": "Base URL of the Formnest API (default: http://127.0.0.1:8000/api)"
+        },
+        {
+            "key": "token",
+            "value": "",
+            "type": "string",
+            "description": "Bearer token automatically set upon successful Registration or Login"
+        }
+    ]
+}
